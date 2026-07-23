@@ -28,6 +28,23 @@ if errorlevel 1 (
     echo Docker e' pronto.
 )
 
+rem --- Configurazione: se manca .env lo genero da .env.example con segreti casuali ---
+if exist ".env" goto envpronto
+if not exist ".env.example" (
+    echo [ERRORE] Mancano sia ".env" che ".env.example": impossibile configurare.
+    pause
+    exit /b 1
+)
+echo File ".env" non trovato: lo creo da ".env.example" con password casuali sicure...
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ch=[char[]](48..57+65..90+97..122); function NS($n){ -join (1..$n | ForEach-Object { $ch | Get-Random }) }; $c=Get-Content '.env.example' -Raw; $c=$c -replace '(?m)^DB_ROOT_PASSWORD=.*$',('DB_ROOT_PASSWORD='+(NS 24)); $c=$c -replace '(?m)^DB_PASSWORD=.*$',('DB_PASSWORD='+(NS 24)); $c=$c -replace '(?m)^JWT_SECRET_KEY=.*$',('JWT_SECRET_KEY='+(NS 64)); Set-Content '.env' -Value $c -Encoding ascii"
+if errorlevel 1 (
+    echo [ERRORE] Creazione di ".env" fallita.
+    pause
+    exit /b 1
+)
+echo File ".env" creato.
+:envpronto
+
 echo.
 echo Costruisco e avvio i container (database, backend, webapp)...
 echo (la prima volta puo' richiedere qualche minuto)
