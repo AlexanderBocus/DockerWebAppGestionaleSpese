@@ -1,0 +1,7 @@
+{
+  "name": "gestionale-finanza-personale",
+  "private": true,
+  "scripts": {
+    "web": "npm --prefix frontend run web"
+  }
+}

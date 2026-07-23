@@ -1,0 +1,41 @@
+# =====================================================================
+# SEGRETI — non devono MAI finire nel repository
+# =====================================================================
+# Contiene password del database e JWT_SECRET_KEY reali.
+# Per la configurazione usare .env.example come modello.
+.env
+.env.local
+*.env.local
+
+# =====================================================================
+# Python (backend)
+# =====================================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# =====================================================================
+# Node / Expo (frontend)
+# =====================================================================
+node_modules/
+.expo/
+dist/
+web-build/
+*.tsbuildinfo
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# =====================================================================
+# Sistema operativo / editor
+# =====================================================================
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
